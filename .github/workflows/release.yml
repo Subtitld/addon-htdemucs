@@ -43,8 +43,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - uses: FedericoCarboni/setup-ffmpeg@v3
-        id: ffmpeg
+      # The tests read and write real files with ffmpeg; it is not bundled
+      # (the host passes its own via SUBTITLD_FFMPEG_EXECUTABLE).
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Install
         run: |
@@ -116,9 +118,20 @@ jobs:
         with:
           python-version: '3.11'
 
-      # The installed add-on separates a real video, read and written by ffmpeg.
-      - uses: FedericoCarboni/setup-ffmpeg@v3
-        id: ffmpeg
+      # The installed add-on separates a real video, read and written by
+      # ffmpeg, which is for the tests only: the host passes its own.
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install ffmpeg (macOS)
+        if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+          HOMEBREW_NO_INSTALL_CLEANUP: '1'
+        run: brew install ffmpeg
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: choco install ffmpeg -y --no-progress
 
       # Linux: the container builds the runtime, the bundle and the archive,
       # and checks the archive's glibc floor; the steps after it only check them.
