@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "id": "htdemucs",
-  "version": "26.11.1",
+  "version": "26.11.2",
   "display_name": "HTDemucs (offline voice and music separation)",
   "summary": "Meta's HTDemucs splits a video's sound into the voice and the background (music and effects), offline, on the CPU, with no PyTorch. A 62 MB model downloads on first use; it needs about 1.5 GB of memory and takes about as long as the video plays.",
   "author": "Subtitld",
