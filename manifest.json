@@ -1,0 +1,50 @@
+{
+  "manifest_version": 1,
+  "id": "htdemucs",
+  "version": "26.11.1",
+  "display_name": "HTDemucs (offline voice and music separation)",
+  "summary": "Meta's HTDemucs splits a video's sound into the voice and the background (music and effects), offline, on the CPU, with no PyTorch. A 62 MB model downloads on first use; it needs about 1.5 GB of memory and takes about as long as the video plays.",
+  "author": "Subtitld",
+  "homepage": "https://github.com/Subtitld/addon-htdemucs",
+  "license": "Apache-2.0 (add-on, audio.cpp); MIT (HTDemucs weights, ggml, cJSON, libyaml)",
+  "executable": "bin/htdemucs-addon",
+  "protocol": 1,
+  "startup_timeout_sec": 30,
+  "platforms": [
+    "linux",
+    "macos",
+    "windows"
+  ],
+  "tasks": [
+    "audio.separate"
+  ],
+  "compute": "cpu",
+  "models": [
+    {
+      "id": "htdemucs",
+      "display_name": "HTDemucs (8-bit)",
+      "repo": "audio-cpp/audio.cpp-gguf",
+      "revision": "dac3915042a8ddfbb79f87b108214fda57e4b753",
+      "size_mb": 59,
+      "license": "MIT",
+      "bundled": false,
+      "default": true
+    }
+  ],
+  "disk_required_mb": 150,
+  "ram_required_mb": 1600,
+  "config_schema": {
+    "fields": [
+      {
+        "key": "threads",
+        "type": "int",
+        "label": "CPU threads",
+        "default": 0,
+        "min": 0,
+        "max": 256,
+        "step": 1,
+        "help": "0 picks the performance cores on a CPU that also has efficiency cores, else one thread per core. Fewer leaves the computer more responsive while it separates."
+      }
+    ]
+  }
+}
